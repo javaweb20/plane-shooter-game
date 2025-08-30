@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" width="50" height="50">
+  <!-- 防护罩背景 -->
+  <circle cx="25" cy="25" r="20" fill="#0099ff" opacity="0.3" />
+  
+  <!-- 防护罩外圈 -->
+  <circle cx="25" cy="25" r="20" fill="none" stroke="#00ccff" stroke-width="2" stroke-dasharray="5,3">
+    <animate attributeName="stroke-dashoffset" values="0;16" dur="2s" repeatCount="indefinite" />
+    <animate attributeName="r" values="20;22;20" dur="1.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="1;0.7;1" dur="1.5s" repeatCount="indefinite" />
+  </circle>
+  
+  <!-- 防护罩内圈 -->
+  <circle cx="25" cy="25" r="15" fill="none" stroke="#66ffff" stroke-width="1.5" stroke-dasharray="4,2">
+    <animate attributeName="stroke-dashoffset" values="0;-12" dur="1.5s" repeatCount="indefinite" />
+    <animate attributeName="r" values="15;16;15" dur="1s" repeatCount="indefinite" />
+  </circle>
+  
+  <!-- 中心盾牌图标 -->
+  <path d="M25,15 L32,18 L32,26 C32,30 29,33 25,35 C21,33 18,30 18,26 L18,18 Z" fill="#66ffff" opacity="0.8" />
+  
+  <!-- 闪光效果 -->
+  <circle cx="25" cy="25" r="10" fill="white" opacity="0">
+    <animate attributeName="opacity" values="0;0.5;0" dur="1s" repeatCount="indefinite" />
+    <animate attributeName="r" values="10;15;10" dur="1s" repeatCount="indefinite" />
+  </circle>
+</svg>

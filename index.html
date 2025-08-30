@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飞机射击游戏</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="game-container">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    <div id="gameOver" class="game-over" style="display:none;">
+      游戏结束! <br>点击重新开始
+    </div>
+    <div id="gameInstructions" class="game-instructions">
+      <h2>游戏说明</h2>
+      <p>使用方向键移动飞机，躲避敌机。</p>
+      <p>按空格键发射子弹，击落敌机获得分数。</p>
+      <p>按B键发射炮弹，初始有30枚，冷却时间3秒。</p>
+      <p>击落不同类型敌机得分不同：普通敌机10分，快速敌机20分，大型敌机50分。</p>
+      <p><strong>关卡系统：</strong></p>
+      <ul>
+        <li>游戏共有10个关卡，每关需要击落特定数量的敌机后才会出现Boss</li>
+        <li>击败Boss后进入下一关，难度会逐渐增加</li>
+        <li>每过一关会奖励1条生命和2枚炮弹</li>
+        <li>通过所有10关即可通关游戏</li>
+      </ul>
+      <p><strong>Boss战：</strong></p>
+      <ul>
+        <li>每关最后会出现一个Boss，生命值随关卡增加</li>
+        <li>Boss会发射子弹攻击玩家，攻击模式随关卡变化</li>
+        <li>炮弹对Boss伤害更大，超级炸弹可造成Boss三分之一生命值的伤害</li>
+      </ul>
+      <p>游戏中会随机出现道具：</p>
+      <ul>
+        <li>补血包 - 增加一条生命</li>
+        <li>防护罩 - 获得3秒无敌防护</li>
+        <li>超级炸弹 - 按X键使用，清除全屏敌机</li>
+      </ul>
+      <p>按P键暂停游戏。</p>
+      <button id="startGame">开始游戏</button>
+    </div>
+  </div>
+  
+  <!-- 音频资源 -->
+  <audio id="bgMusic" loop>
+    <source src="sounds/background.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="shootSound">
+    <source src="sounds/shoot.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="explosionSound">
+    <source src="sounds/explosion.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="hitSound">
+    <source src="sounds/hit.mp3" type="audio/mpeg">
+  </audio>
+  
+  <script src="game.js"></script>
+</body>
+</html>

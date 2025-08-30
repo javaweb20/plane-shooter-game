@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 100" width="50" height="100">
+  <!-- 炮弹主体 -->
+  <path d="M25,90 L40,60 L40,30 L25,10 L10,30 L10,60 L25,90" fill="#666666" stroke="#333333" stroke-width="2"/>
+  <!-- 炮弹头部 -->
+  <path d="M25,10 L30,20 L20,20 L25,10" fill="#cc0000" stroke="#990000" stroke-width="1"/>
+  <!-- 尾部喷射 -->
+  <path d="M20,60 L25,100 L30,60" fill="#ff9933" stroke="#ff6600" stroke-width="1">
+    <animate attributeName="d" values="M20,60 L25,80 L30,60; M20,60 L25,100 L30,60; M20,60 L25,80 L30,60" dur="0.2s" repeatCount="indefinite"/>
+  </path>
+  <!-- 炮弹装饰 -->
+  <rect x="15" y="30" width="20" height="5" fill="#cc0000" stroke="#990000" stroke-width="1"/>
+  <rect x="15" y="40" width="20" height="5" fill="#cc0000" stroke="#990000" stroke-width="1"/>
+  <rect x="15" y="50" width="20" height="5" fill="#cc0000" stroke="#990000" stroke-width="1"/>
+</svg>

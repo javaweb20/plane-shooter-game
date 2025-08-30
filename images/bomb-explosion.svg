@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- 爆炸外圈 -->
+  <circle cx="100" cy="100" r="90" fill="url(#explosion-gradient)" opacity="0.8">
+    <animate attributeName="r" values="10;90;70" dur="0.5s" repeatCount="1" />
+    <animate attributeName="opacity" values="1;0.8;0" dur="0.5s" repeatCount="1" />
+  </circle>
+  
+  <!-- 爆炸内圈 -->
+  <circle cx="100" cy="100" r="60" fill="url(#explosion-inner)" opacity="0.9">
+    <animate attributeName="r" values="5;60;40" dur="0.4s" repeatCount="1" />
+    <animate attributeName="opacity" values="1;0.9;0.1" dur="0.4s" repeatCount="1" />
+  </circle>
+  
+  <!-- 爆炸光芒 -->
+  <g>
+    <path d="M100,20 L100,0" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M100,180 L100,200" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M20,100 L0,100" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M180,100 L200,100" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M30,30 L15,15" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M170,170 L185,185" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M30,170 L15,185" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M170,30 L185,15" stroke="#ffff00" stroke-width="8">
+      <animate attributeName="stroke-width" values="8;12;0" dur="0.5s" repeatCount="1" />
+    </path>
+  </g>
+  
+  <!-- 爆炸碎片 -->
+  <g>
+    <path d="M100,100 L120,70" stroke="#ff6600" stroke-width="3" fill="none">
+      <animate attributeName="d" values="M100,100 L120,70; M100,100 L140,50; M100,100 L160,30" dur="0.5s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M100,100 L70,120" stroke="#ff6600" stroke-width="3" fill="none">
+      <animate attributeName="d" values="M100,100 L70,120; M100,100 L50,140; M100,100 L30,160" dur="0.5s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M100,100 L130,130" stroke="#ff6600" stroke-width="3" fill="none">
+      <animate attributeName="d" values="M100,100 L130,130; M100,100 L150,150; M100,100 L170,170" dur="0.5s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.5s" repeatCount="1" />
+    </path>
+    <path d="M100,100 L70,70" stroke="#ff6600" stroke-width="3" fill="none">
+      <animate attributeName="d" values="M100,100 L70,70; M100,100 L50,50; M100,100 L30,30" dur="0.5s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.5s" repeatCount="1" />
+    </path>
+  </g>
+  
+  <!-- 渐变定义 -->
+  <defs>
+    <radialGradient id="explosion-gradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="20%" stop-color="#ffff00" />
+      <stop offset="40%" stop-color="#ff9900" />
+      <stop offset="60%" stop-color="#ff6600" />
+      <stop offset="80%" stop-color="#ff3300" />
+      <stop offset="100%" stop-color="#cc0000" />
+    </radialGradient>
+    <radialGradient id="explosion-inner" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#ffff00" />
+      <stop offset="100%" stop-color="#ff9900" />
+    </radialGradient>
+  </defs>
+</svg>

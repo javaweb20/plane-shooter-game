@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <!-- 爆炸渐变 -->
+  <defs>
+    <radialGradient id="explosionGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="20%" stop-color="#ffff00" />
+      <stop offset="40%" stop-color="#ff9900" />
+      <stop offset="60%" stop-color="#ff6600" />
+      <stop offset="80%" stop-color="#ff3300" />
+      <stop offset="100%" stop-color="#cc0000" />
+    </radialGradient>
+    
+    <radialGradient id="shockwaveGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#ffff00" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#ff9900" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  
+  <!-- 中心爆炸 -->
+  <circle cx="400" cy="300" r="150" fill="url(#explosionGradient)">
+    <animate attributeName="r" values="50;250;200" dur="0.5s" repeatCount="1" />
+    <animate attributeName="opacity" values="1;0.8;0" dur="0.5s" repeatCount="1" />
+  </circle>
+  
+  <!-- 冲击波 -->
+  <circle cx="400" cy="300" r="300" fill="none" stroke="url(#shockwaveGradient)" stroke-width="50">
+    <animate attributeName="r" values="100;400;800" dur="0.8s" repeatCount="1" />
+    <animate attributeName="stroke-width" values="80;30;10" dur="0.8s" repeatCount="1" />
+    <animate attributeName="opacity" values="0.8;0.5;0" dur="0.8s" repeatCount="1" />
+  </circle>
+  
+  <!-- 爆炸光芒 -->
+  <g>
+    <path d="M400,100 L400,0" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+    <path d="M400,500 L400,600" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+    <path d="M200,300 L0,300" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+    <path d="M600,300 L800,300" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+    <path d="M250,150 L100,0" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+    <path d="M550,450 L700,600" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+    <path d="M250,450 L100,600" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+    <path d="M550,150 L700,0" stroke="#ffff00" stroke-width="20">
+      <animate attributeName="stroke-width" values="20;30;0" dur="0.6s" repeatCount="1" />
+    </path>
+  </g>
+  
+  <!-- 爆炸碎片 -->
+  <g>
+    <path d="M400,300 L450,200" stroke="#ff6600" stroke-width="5" fill="none">
+      <animate attributeName="d" values="M400,300 L450,200; M400,300 L500,100; M400,300 L550,0" dur="0.7s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="1" />
+    </path>
+    <path d="M400,300 L350,200" stroke="#ff6600" stroke-width="5" fill="none">
+      <animate attributeName="d" values="M400,300 L350,200; M400,300 L300,100; M400,300 L250,0" dur="0.7s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="1" />
+    </path>
+    <path d="M400,300 L500,350" stroke="#ff6600" stroke-width="5" fill="none">
+      <animate attributeName="d" values="M400,300 L500,350; M400,300 L600,400; M400,300 L800,450" dur="0.7s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="1" />
+    </path>
+    <path d="M400,300 L300,350" stroke="#ff6600" stroke-width="5" fill="none">
+      <animate attributeName="d" values="M400,300 L300,350; M400,300 L200,400; M400,300 L0,450" dur="0.7s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="1" />
+    </path>
+    <path d="M400,300 L450,400" stroke="#ff6600" stroke-width="5" fill="none">
+      <animate attributeName="d" values="M400,300 L450,400; M400,300 L500,500; M400,300 L550,600" dur="0.7s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="1" />
+    </path>
+    <path d="M400,300 L350,400" stroke="#ff6600" stroke-width="5" fill="none">
+      <animate attributeName="d" values="M400,300 L350,400; M400,300 L300,500; M400,300 L250,600" dur="0.7s" repeatCount="1" />
+      <animate attributeName="opacity" values="1;0" dur="0.7s" repeatCount="1" />
+    </path>
+  </g>
+  
+  <!-- 闪光效果 -->
+  <rect x="0" y="0" width="800" height="600" fill="white" opacity="0">
+    <animate attributeName="opacity" values="0;0.8;0" dur="0.3s" repeatCount="1" />
+  </rect>
+</svg>
