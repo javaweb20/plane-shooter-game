@@ -9,36 +9,89 @@
 <body>
   <div class="game-container">
     <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <!-- 游戏UI -->
+    <div id="gameUI" class="game-ui" style="display:none;">
+      <div class="ui-item score">得分: <span id="scoreDisplay">0</span></div>
+      <div class="ui-item level">关卡: <span id="levelDisplay">1</span></div>
+      <div class="ui-item lives">生命: <span id="livesDisplay">3</span></div>
+      <div class="ui-item">炮弹: <span id="bombDisplay">30</span></div>
+      <div class="ui-item">元宝: <span id="goldDisplay">0</span></div>
+    </div>
+    
+    <!-- 连击显示 -->
+    <div id="comboDisplay" class="combo-display" style="display:none;"></div>
+    
     <div id="gameOver" class="game-over" style="display:none;">
       游戏结束! <br>点击重新开始
     </div>
     <div id="gameInstructions" class="game-instructions">
-      <h2>游戏说明</h2>
-      <p>使用方向键移动飞机，躲避敌机。</p>
-      <p>按空格键发射子弹，击落敌机获得分数。</p>
-      <p>按B键发射炮弹，初始有30枚，冷却时间3秒。</p>
-      <p>击落不同类型敌机得分不同：普通敌机10分，快速敌机20分，大型敌机50分。</p>
-      <p><strong>关卡系统：</strong></p>
+      <h2>🚀 飞机射击游戏 🚀</h2>
+      <p><strong>基本操作：</strong></p>
       <ul>
-        <li>游戏共有10个关卡，每关需要击落特定数量的敌机后才会出现Boss</li>
-        <li>击败Boss后进入下一关，难度会逐渐增加</li>
-        <li>每过一关会奖励1条生命和2枚炮弹</li>
-        <li>通过所有10关即可通关游戏</li>
+        <li>方向键或WASD移动飞机</li>
+        <li>空格键或J键发射子弹</li>
+        <li>B键发射炮弹（初始30枚，冷却3秒）</li>
+        <li>X键使用超级炸弹（清除全屏敌机）</li>
+        <li>P键暂停游戏</li>
       </ul>
-      <p><strong>Boss战：</strong></p>
+      
+      <p><strong>🎯 得分系统：</strong></p>
       <ul>
-        <li>每关最后会出现一个Boss，生命值随关卡增加</li>
-        <li>Boss会发射子弹攻击玩家，攻击模式随关卡变化</li>
-        <li>炮弹对Boss伤害更大，超级炸弹可造成Boss三分之一生命值的伤害</li>
+        <li>普通敌机：10分 | 快速敌机：20分 | 大型敌机：50分</li>
+        <li>连续击败敌机可获得连击奖励</li>
+        <li>连击5次以上额外获得积分和元宝</li>
       </ul>
-      <p>游戏中会随机出现道具：</p>
+      
+      <p><strong>🏆 关卡与Boss：</strong></p>
+      <ul>
+        <li>共10个关卡，每关击败指定数量敌机后出现Boss</li>
+        <li>击败Boss后开启宝箱，获得丰厚奖励</li>
+        <li>每过一关奖励1条生命和2枚炮弹</li>
+      </ul>
+      
+      <p><strong>🎁 宝箱奖励：</strong></p>
+      <ul>
+        <li>💰 元宝 - 游戏通用货币</li>
+        <li>⭐ 积分 - 额外分数奖励</li>
+        <li>🔫 武器升级 - 伤害、射速、穿透、散射</li>
+        <li>❤️ 生命值、💣 炮弹、💥 超级炸弹</li>
+      </ul>
+      
+      <p><strong>🛡️ 道具系统：</strong></p>
       <ul>
         <li>补血包 - 增加一条生命</li>
         <li>防护罩 - 获得3秒无敌防护</li>
-        <li>超级炸弹 - 按X键使用，清除全屏敌机</li>
+        <li>超级炸弹 - 强力清屏武器</li>
       </ul>
-      <p>按P键暂停游戏。</p>
-      <button id="startGame">开始游戏</button>
+      
+      <p><strong>🎮 游戏模式：</strong></p>
+      <ul>
+        <li>🎯 单人模式：按 SPACE 键或点击"F1 单人模式"按钮</li>
+        <li>👥 双人模式：按 M 键或点击"F2 双人模式"按钮</li>
+        <li>📝 双人操作：玩家1用方向键移动+空格射击，玩家2用WASD移动+F键射击</li>
+      </ul>
+      
+      <p><strong>🛒 商城系统：</strong></p>
+      <ul>
+        <li>M键 - 打开商城（游戏开始前）</li>
+        <li>用元宝购买生命、武器、技能</li>
+        <li>过关获得元宝，开宝箱获得更多奖励</li>
+      </ul>
+      
+      <p><strong>⚡ 超级武器：</strong></p>
+      <ul>
+        <li>Z键 - 激光束（需购买解锁）</li>
+        <li>C键 - 追踪导弹（需购买解锁）</li>
+        <li>V键 - 等离子波（需购买解锁）</li>
+      </ul>
+      
+      <div class="game-controls">
+        <button onclick="startSinglePlayer()" class="mode-btn">🎯 单人模式 (SPACE)</button>
+        <button onclick="startMultiplayer()" class="mode-btn">👥 双人模式 (M键)</button>
+        <button onclick="openShop()" class="shop-btn">🛒 商城 (S键)</button>
+        <button onclick="showAchievements()" class="achievement-btn">🏆 成就 (A键)</button>
+      </div>
     </div>
   </div>
   
@@ -56,6 +109,23 @@
     <source src="sounds/hit.mp3" type="audio/mpeg">
   </audio>
   
-  <script src="game.js"></script>
+  <!-- 核心模块 -->
+  <script src="js/utils/Collision.js"></script>
+  <script src="js/utils/GameState.js"></script>
+  
+  <!-- 系统模块 -->
+  <script src="js/systems/Audio.js"></script>
+  <script src="js/systems/Renderer.js"></script>
+  <script src="js/systems/Shop.js"></script>
+  <script src="js/systems/Achievement.js"></script>
+  
+  <!-- 游戏对象模块 -->
+  <script src="js/core/Bullet.js"></script>
+  <script src="js/core/Player.js"></script>
+  <script src="js/core/Enemy.js"></script>
+  <script src="js/core/Weapon.js"></script>
+  
+  <!-- 主游戏文件 -->
+  <script src="js/main.js"></script>
 </body>
 </html>
