@@ -206,7 +206,7 @@ class Player {
 
 // 定义子弹类
 class Bullet {
-  constructor(x, y, angle = 0, owner = 'player1') {
+  constructor(x, y, angle = 0) {
     this.x = x;
     this.y = y;
     this.width = 5;
@@ -216,7 +216,6 @@ class Bullet {
     this.penetration = weapons.penetration;
     this.angle = angle; // 散射角度
     this.hasHit = false; // 是否已命中（用于穿透）
-    this.owner = owner; // 'player1' 或 'player2'
   }
   move() {
     this.y -= this.speed;
@@ -1106,7 +1105,7 @@ document.addEventListener('keydown', (e) => {
   
   // 发射子弹 - 玩家2
   if (e.key === 'u' && !gamePaused && player2) {
-    bullets.push(new Bullet(player2.x + player2.width / 2 - 2.5, player2.y, 0, 'player2'));
+    bullets.push(new Bullet(player2.x + player2.width / 2 - 2.5, player2.y));
     gameStats.totalShotsFireed++;
     
     // 播放射击音效
@@ -1267,15 +1266,9 @@ function gameLoop() {
   
   // 更新玩家状态（无敌状态和炮弹冷却）
   player.update();
-  if (player2) {
-    player2.update();
-  }
 
   // 绘制玩家飞机
   player.draw();
-  if (player2) {
-    player2.draw();
-  }
 
   // 更新并绘制子弹
   for (let i = bullets.length - 1; i >= 0; i--) {
@@ -1316,7 +1309,7 @@ function gameLoop() {
       continue;
     }
     
-    // 检查敌机子弹是否击中玩家1
+    // 检查敌机子弹是否击中玩家
     if (!player.invincible && player.shieldTime <= 0 && 
         enemyBullets[i].x < player.x + player.width &&
         enemyBullets[i].x + enemyBullets[i].width > player.x &&
@@ -1340,38 +1333,12 @@ function gameLoop() {
       // 设置玩家短暂无敌状态
       player.setInvincible(120); // 约2秒无敌时间
       
-      // 检查游戏结束条件
-      checkGameOver();
-      
-      continue;
-    }
-    
-    // 检查敌机子弹是否击中玩家2
-    if (player2 && !player2.invincible && player2.shieldTime <= 0 && 
-        enemyBullets[i].x < player2.x + player2.width &&
-        enemyBullets[i].x + enemyBullets[i].width > player2.x &&
-        enemyBullets[i].y < player2.y + player2.height &&
-        enemyBullets[i].y + enemyBullets[i].height > player2.y) {
-      // 播放爆炸音效
-      if (explosionSound.readyState >= 2) {
-        explosionSound.currentTime = 0;
-        explosionSound.play().catch(e => console.log('无法播放音效:', e));
+      // 如果生命值为0，游戏结束
+      if (player.lives <= 0) {
+        gameOver = true;
+        document.getElementById('gameOver').style.display = 'block';
+        bgMusic.pause();
       }
-      
-      // 创建爆炸效果
-      createExplosion(player2.x + player2.width / 2, player2.y + player2.height / 2);
-      
-      // 减少生命值
-      player2.lives--;
-      
-      // 移除子弹
-      enemyBullets.splice(i, 1);
-      
-      // 设置玩家短暂无敌状态
-      player2.setInvincible(120); // 约2秒无敌时间
-      
-      // 检查游戏结束条件
-      checkGameOver();
       
       continue;
     }
@@ -1425,7 +1392,7 @@ function gameLoop() {
         enemyBullets.push(...newBullets);
       }
       
-      // 检查Boss是否与玩家1碰撞
+      // 检查Boss是否与玩家碰撞
       if (!player.invincible && player.shieldTime <= 0 && 
           player.x < currentBoss.x + currentBoss.width &&
           player.x + player.width > currentBoss.x &&
@@ -1446,33 +1413,12 @@ function gameLoop() {
         // 设置玩家短暂无敌状态
         player.setInvincible(120); // 约2秒无敌时间
         
-        // 检查游戏结束条件
-        checkGameOver();
-      }
-      
-      // 检查Boss是否与玩家2碰撞
-      if (player2 && !player2.invincible && player2.shieldTime <= 0 && 
-          player2.x < currentBoss.x + currentBoss.width &&
-          player2.x + player2.width > currentBoss.x &&
-          player2.y < currentBoss.y + currentBoss.height &&
-          player2.y + player2.height > currentBoss.y) {
-        // 播放爆炸音效
-        if (explosionSound.readyState >= 2) {
-          explosionSound.currentTime = 0;
-          explosionSound.play().catch(e => console.log('无法播放音效:', e));
+        // 如果生命值为0，游戏结束
+        if (player.lives <= 0) {
+          gameOver = true;
+          document.getElementById('gameOver').style.display = 'block';
+          bgMusic.pause();
         }
-        
-        // 创建爆炸效果
-        createExplosion(player2.x + player2.width / 2, player2.y + player2.height / 2);
-        
-        // 减少生命值
-        player2.lives--;
-        
-        // 设置玩家短暂无敌状态
-        player2.setInvincible(120); // 约2秒无敌时间
-        
-        // 检查游戏结束条件
-        checkGameOver();
       }
       
       // 检查Boss是否被子弹击中
@@ -1591,15 +1537,13 @@ function gameLoop() {
       continue;
     }
     
-    // 检测玩家1与道具的碰撞
-    let itemCollected = false;
+    // 检测玩家与道具的碰撞
     if (
       player.x < item.x + item.width &&
       player.x + player.width > item.x &&
       player.y < item.y + item.height &&
       player.y + player.height > item.y
     ) {
-      itemCollected = true;
       // 根据道具类型执行不同效果
       switch (item.type) {
         case 0: // 补血包
@@ -1669,88 +1613,6 @@ function gameLoop() {
           break;
       }
       
-    }
-    
-    // 检测玩家2与道具的碰撞
-    if (player2 && !itemCollected &&
-      player2.x < item.x + item.width &&
-      player2.x + player2.width > item.x &&
-      player2.y < item.y + item.height &&
-      player2.y + player2.height > item.y
-    ) {
-      itemCollected = true;
-      // 根据道具类型执行不同效果
-      switch (item.type) {
-        case 0: // 补血包
-          player2.lives++;
-          // 显示补血提示
-          const healthNotification2 = document.createElement('div');
-          healthNotification2.textContent = 'P2 +1 生命';
-          healthNotification2.style.position = 'absolute';
-          healthNotification2.style.top = '50%';
-          healthNotification2.style.left = '50%';
-          healthNotification2.style.transform = 'translate(-50%, -50%)';
-          healthNotification2.style.color = '#00ff88';
-          healthNotification2.style.fontSize = '24px';
-          healthNotification2.style.fontWeight = 'bold';
-          healthNotification2.style.textShadow = '0 0 10px #000000';
-          healthNotification2.style.zIndex = '101';
-          document.querySelector('.game-container').appendChild(healthNotification2);
-          
-          // 2秒后移除提示
-          setTimeout(() => {
-            healthNotification2.remove();
-          }, 2000);
-          break;
-          
-        case 1: // 无敌防护罩
-          player2.shieldTime = 300; // 5秒防护罩
-          // 显示防护罩提示
-          const shieldNotification2 = document.createElement('div');
-          shieldNotification2.textContent = 'P2 获得防护罩！';
-          shieldNotification2.style.position = 'absolute';
-          shieldNotification2.style.top = '50%';
-          shieldNotification2.style.left = '50%';
-          shieldNotification2.style.transform = 'translate(-50%, -50%)';
-          shieldNotification2.style.color = '#00ffff';
-          shieldNotification2.style.fontSize = '24px';
-          shieldNotification2.style.fontWeight = 'bold';
-          shieldNotification2.style.textShadow = '0 0 10px #000000';
-          shieldNotification2.style.zIndex = '101';
-          document.querySelector('.game-container').appendChild(shieldNotification2);
-          
-          // 2秒后移除提示
-          setTimeout(() => {
-            shieldNotification2.remove();
-          }, 2000);
-          break;
-          
-        case 2: // 超级炸弹
-          hasSuperBomb = true;
-          // 显示超级炸弹提示
-          const bombNotification2 = document.createElement('div');
-          bombNotification2.textContent = 'P2 获得超级炸弹！按X键使用';
-          bombNotification2.style.position = 'absolute';
-          bombNotification2.style.top = '50%';
-          bombNotification2.style.left = '50%';
-          bombNotification2.style.transform = 'translate(-50%, -50%)';
-          bombNotification2.style.color = '#ff9900';
-          bombNotification2.style.fontSize = '24px';
-          bombNotification2.style.fontWeight = 'bold';
-          bombNotification2.style.textShadow = '0 0 10px #000000';
-          bombNotification2.style.zIndex = '101';
-          document.querySelector('.game-container').appendChild(bombNotification2);
-          
-          // 2秒后移除提示
-          setTimeout(() => {
-            bombNotification2.remove();
-          }, 2000);
-          break;
-      }
-    }
-    
-    // 如果道具被任一玩家收集，移除道具
-    if (itemCollected) {
       // 播放道具获取音效
       if (shootSound.readyState >= 2) {
         shootSound.currentTime = 0;
@@ -1834,15 +1696,7 @@ function gameLoop() {
           };
           let points = pointsMap[enemy.type] || 10;
           
-          // 根据子弹的owner给对应玩家加分
-          if (bullet.owner === 'player2' && player2) {
-            player2.score += points;
-          } else {
-            player.score += points;
-          }
-          
-          // 更新总分（用于兼容性）
-          score = player.score + (player2 ? player2.score : 0);
+          score += points;
           
           // 更新统计数据
           gameStats.totalEnemiesKilled++;
@@ -1931,7 +1785,7 @@ function gameLoop() {
     
     if (enemyHit) continue;
 
-    // 玩家1与敌机碰撞
+    // 玩家与敌机碰撞
     if (
       !player.invincible &&
       player.shieldTime <= 0 && // 防护罩状态下不会受到伤害
@@ -1949,31 +1803,14 @@ function gameLoop() {
       // 设置玩家短暂无敌状态
       player.setInvincible(120); // 约2秒无敌时间
       
-      // 检查游戏结束条件
-      checkGameOver();
-      continue;
-    }
-    
-    // 玩家2与敌机碰撞
-    if (player2 &&
-      !player2.invincible &&
-      player2.shieldTime <= 0 && // 防护罩状态下不会受到伤害
-      player2.x < enemy.x + enemy.width &&
-      player2.x + player2.width > enemy.x &&
-      player2.y < enemy.y + enemy.height &&
-      player2.y + player2.height > enemy.y
-    ) {
-      player2.lives--;
-      enemies.splice(i, 1);
-      
-      // 创建爆炸效果
-      createExplosion(enemy.x + enemy.width / 2, enemy.y + enemy.height / 2);
-      
-      // 设置玩家短暂无敌状态
-      player2.setInvincible(120); // 约2秒无敌时间
-      
-      // 检查游戏结束条件
-      checkGameOver();
+      if (player.lives <= 0) {
+        gameOver = true;
+        document.getElementById('gameOver').style.display = 'block';
+        document.getElementById('gameOver').innerHTML = '<h2>游戏结束</h2><p>最终得分: ' + score + '</p><p>最终关卡: ' + currentLevel + '/10</p><p>点击重新开始</p>';
+        
+        // 停止背景音乐
+        bgMusic.pause();
+      }
     }
   }
 
@@ -2073,10 +1910,6 @@ function initGame() {
   gamePaused = false;
   gameOver = false;
   player = new Player();
-  // 如果是双人模式，重新创建玩家2
-  if (gameMode === 'multiplayer') {
-    player2 = new Player(true);
-  }
   bullets = [];
   bombs = [];
   items = [];
@@ -2134,7 +1967,7 @@ function nextLevel() {
     // 通关游戏
     gameOver = true;
     document.getElementById('gameOver').style.display = 'block';
-    document.getElementById('gameOver').innerHTML = '<h2>恭喜通关！</h2><p>最终得分: ' + score + '</p><p>最终关卡: 50/50</p><p>元宝总数: ' + gold + '</p><p>点击重新开始</p>';
+    document.getElementById('gameOver').innerHTML = '<h2>恭喜通关！</h2><p>最终得分: ' + score + '</p><p>最终关卡: 10/10</p><p>元宝总数: ' + gold + '</p><p>点击重新开始</p>';
     return;
   }
   
@@ -2592,22 +2425,11 @@ function collectRewards() {
 
 // 更新UI显示
 function updateUI() {
-  if (gameMode === 'single') {
-    // 单人模式显示
-    document.getElementById('scoreDisplay').textContent = score;
-    document.getElementById('levelDisplay').textContent = currentLevel;
-    document.getElementById('livesDisplay').textContent = player.lives;
-    document.getElementById('bombDisplay').textContent = player.bombCount;
-    document.getElementById('goldDisplay').textContent = gold;
-  } else {
-    // 双人模式显示
-    const totalScore = player.score + (player2 ? player2.score : 0);
-    document.getElementById('scoreDisplay').textContent = `P1: ${player.score} | P2: ${player2 ? player2.score : 0} | 总计: ${totalScore}`;
-    document.getElementById('levelDisplay').textContent = currentLevel;
-    document.getElementById('livesDisplay').textContent = `P1: ${player.lives} | P2: ${player2 ? player2.lives : 0}`;
-    document.getElementById('bombDisplay').textContent = `P1: ${player.bombCount} | P2: ${player2 ? player2.bombCount : 0}`;
-    document.getElementById('goldDisplay').textContent = gold;
-  }
+  document.getElementById('scoreDisplay').textContent = score;
+  document.getElementById('levelDisplay').textContent = currentLevel;
+  document.getElementById('livesDisplay').textContent = player.lives;
+  document.getElementById('bombDisplay').textContent = player.bombCount;
+  document.getElementById('goldDisplay').textContent = gold;
   
   // 显示连击
   if (combo > 1) {
@@ -3003,28 +2825,6 @@ function firePlasmaWave() {
   
   weapon.waves.push(wave);
   audioManager.play('explosion');
-}
-
-// 检查游戏结束条件
-function checkGameOver() {
-  if (gameMode === 'single') {
-    // 单人模式：玩家1死亡即游戏结束
-    if (player.lives <= 0) {
-      gameOver = true;
-      document.getElementById('gameOver').style.display = 'block';
-      document.getElementById('gameOver').innerHTML = '<h2>游戏结束</h2><p>最终得分: ' + score + '</p><p>最终关卡: ' + currentLevel + '/50</p><p>点击重新开始</p>';
-      bgMusic.pause();
-    }
-  } else {
-    // 双人模式：两个玩家都死亡才游戏结束
-    if (player.lives <= 0 && player2.lives <= 0) {
-      gameOver = true;
-      document.getElementById('gameOver').style.display = 'block';
-      const totalScore = player.score + player2.score;
-      document.getElementById('gameOver').innerHTML = '<h2>游戏结束</h2><p>玩家1得分: ' + player.score + '</p><p>玩家2得分: ' + player2.score + '</p><p>总得分: ' + totalScore + '</p><p>最终关卡: ' + currentLevel + '/50</p><p>点击重新开始</p>';
-      bgMusic.pause();
-    }
-  }
 }
 
 // 设置游戏模式

@@ -67,9 +67,8 @@
       
       <p><strong>🎮 游戏模式：</strong></p>
       <ul>
-        <li>🎯 单人模式：按 SPACE 键或点击"F1 单人模式"按钮</li>
-        <li>👥 双人模式：按 M 键或点击"F2 双人模式"按钮</li>
-        <li>📝 双人操作：玩家1用方向键移动+空格射击，玩家2用WASD移动+F键射击</li>
+        <li>F1 - 单人模式</li>
+        <li>F2 - 双人模式（玩家2：IJKL移动，U键射击）</li>
       </ul>
       
       <p><strong>🛒 商城系统：</strong></p>
@@ -87,10 +86,10 @@
       </ul>
       
       <div class="game-controls">
-        <button onclick="startSinglePlayer()" class="mode-btn">🎯 单人模式 (SPACE)</button>
-        <button onclick="startMultiplayer()" class="mode-btn">👥 双人模式 (M键)</button>
-        <button onclick="openShop()" class="shop-btn">🛒 商城 (S键)</button>
-        <button onclick="showAchievements()" class="achievement-btn">🏆 成就 (A键)</button>
+        <button onclick="setGameMode('single')" class="mode-btn">F1 单人模式</button>
+        <button onclick="setGameMode('multiplayer')" class="mode-btn">F2 双人模式</button>
+        <button onclick="toggleShop()" class="shop-btn">M 打开商城</button>
+        <button id="startGame">🎮 开始游戏</button>
       </div>
     </div>
   </div>
@@ -109,23 +108,6 @@
     <source src="sounds/hit.mp3" type="audio/mpeg">
   </audio>
   
-  <!-- 核心模块 -->
-  <script src="js/utils/Collision.js"></script>
-  <script src="js/utils/GameState.js"></script>
-  
-  <!-- 系统模块 -->
-  <script src="js/systems/Audio.js"></script>
-  <script src="js/systems/Renderer.js"></script>
-  <script src="js/systems/Shop.js"></script>
-  <script src="js/systems/Achievement.js"></script>
-  
-  <!-- 游戏对象模块 -->
-  <script src="js/core/Bullet.js"></script>
-  <script src="js/core/Player.js"></script>
-  <script src="js/core/Enemy.js"></script>
-  <script src="js/core/Weapon.js"></script>
-  
-  <!-- 主游戏文件 -->
-  <script src="js/main.js"></script>
+  <script src="game.js"></script>
 </body>
 </html>
